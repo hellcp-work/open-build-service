@@ -21,7 +21,7 @@ RSpec.describe 'Comments with diff', :js, :vcr do
     describe 'when under the beta program' do
       let!(:comment) do
         admin.run_as do
-          create(:comment, commentable: bs_request.bs_request_actions.first, diff_file_index: 0, diff_line_number: 1, user: admin)
+          create(:comment, commentable: bs_request.bs_request_actions.first, diff_file_index: 0, diff_file_name: 'file', diff_line_number: 1, user: admin)
         end
       end
 

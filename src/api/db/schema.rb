@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_125148) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_133843) do
   create_table "active_storage_attachments", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "blob_id", null: false
     t.datetime "created_at", null: false
@@ -379,6 +379,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_125148) do
     t.string "target_rev"
     t.datetime "updated_at"
     t.integer "user_id", null: false
+    t.string "diff_file_name"
     t.index ["commentable_type", "commentable_id"], name: "index_comments_on_commentable_type_and_commentable_id"
     t.index ["moderator_id"], name: "moderated_comments_fk"
     t.index ["parent_id"], name: "parent_id"

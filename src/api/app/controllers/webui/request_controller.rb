@@ -245,6 +245,7 @@ class Webui::RequestController < Webui::WebuiController
 
   def inline_comment
     @file_index = params[:diff_file_index]
+    @file_name = params[:diff_file_name]
     @line_number = params[:diff_line_number]
     @line = "diff_#{@file_index}_n#{@line_number}"
     @source_rev = params[:source_rev]
@@ -280,7 +281,7 @@ class Webui::RequestController < Webui::WebuiController
     render partial: 'webui/request/changes_diff', formats: [:html],
            locals: { commentable: @action,
                      diff: sourcediff.dig('files', filename, 'diff', '_content'),
-                     file_index: params[:file_index], source_file: source_file,
+                     file_index: params[:file_index], file_name: filename, source_file: source_file,
                      target_file: target_file, source_rev: source_rev, target_rev: target_rev,
                      shown_lines: sourcediff.dig('files', filename, 'diff', 'shown'),
                      total_lines: sourcediff.dig('files', filename, 'diff', 'lines'),

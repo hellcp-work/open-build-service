@@ -68,7 +68,7 @@ RSpec.describe Comment do
       submit_action = build(:bs_request_action_submit)
       allow(submit_action).to receive_messages(source_srcmd5: 'stored_source_rev',
                                                target_srcmd5: 'stored_target_rev')
-      comment = build(:comment, commentable: submit_action, diff_file_index: 0,
+      comment = build(:comment, commentable: submit_action, diff_file_index: 0, diff_file_name: 'file',
                                 source_rev: 'stored_source_rev', target_rev: 'stored_target_rev')
 
       expect(comment).not_to be_outdated
@@ -78,7 +78,7 @@ RSpec.describe Comment do
       submit_action = build(:bs_request_action_submit)
       allow(submit_action).to receive_messages(source_srcmd5: 'current_source_rev',
                                                target_srcmd5: 'current_target_rev')
-      outdated_comment = build(:comment, commentable: submit_action, diff_file_index: 0,
+      outdated_comment = build(:comment, commentable: submit_action, diff_file_index: 0, diff_file_name: 'file',
                                          source_rev: 'stored_source_rev', target_rev: 'stored_target_rev')
 
       expect(outdated_comment).to be_outdated
@@ -91,7 +91,7 @@ RSpec.describe Comment do
     ].each do |action_factory|
       it "returns false when #{action_factory} cannot compare current revisions" do
         action = build(action_factory)
-        comment = build(:comment, commentable: action, diff_file_index: 0,
+        comment = build(:comment, commentable: action, diff_file_index: 0, diff_file_name: 'file',
                                   source_rev: 'stored_source_rev', target_rev: 'stored_target_rev')
 
         expect(comment).not_to be_outdated
